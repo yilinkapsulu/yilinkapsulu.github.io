@@ -1627,7 +1627,7 @@ function tnGuncelle(){
   tnK.forEach((x, n) => x.classList.toggle('gor', n === tnI));
   const son = tnI === tnK.length - 1;
   $('tnIleri').textContent = son ? 'Kapsüle katıl' : 'İleri';
-  $('tnGec').style.visibility = son ? 'hidden' : '';
+  $('tnGec').style.visibility = (son || tnI === 0) ? 'hidden' : '';
   if(tnI >= 1) tnRuhCiz();
   const sy = genel && +genel.sayi; if(son && sy >= 10){ $('tnSay').innerHTML = 'Şimdiye kadar <b>' + sy + ' kişi</b> yılını kapsüle bıraktı.'; $('tnSay').hidden = false }
 }
