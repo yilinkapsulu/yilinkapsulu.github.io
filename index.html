@@ -1613,7 +1613,7 @@ dongu(); basla();
 /* ───── hoş geldin tanıtımı: katılmamış ziyaretçiye mühürden önce, en fazla 3 günde bir; katılana hiç ───── */
 const TN_ARA = 3 * 24 * 3600 * 1000;
 const tnT = $('tanitim'), tnS = $('tnSerit'), tnK = [...tnS.children], tnN = [...$('tnNokta').children];
-let tnI = 0, tnAcik = false, tnRuhVar = false, tnSaat = null;
+let tnI = 0, tnAcik = false, tnRuhVar = false, tnSaat = null, tnTekrar = false;
 function tnRuhCiz(){
   if(tnRuhVar) return; tnRuhVar = true;
   [{ kelime: 'umut', renk: 'acikmavi,altin', sarki: 'Duman – Bu Akşam', mektup: 'x', tarih: '08.12.2026 07:40' },
@@ -1627,13 +1627,13 @@ function tnGuncelle(){
   tnK.forEach((x, n) => x.classList.toggle('gor', n === tnI));
   const son = tnI === tnK.length - 1;
   $('tnIleri').textContent = son ? 'Kapsüle katıl' : 'İleri';
-  $('tnGec').style.visibility = (son || tnI === 0) ? 'hidden' : '';
+  $('tnGec').style.visibility = (son || (!tnTekrar && tnI < tnK.length - 2)) ? 'hidden' : '';
   if(tnI >= 1) tnRuhCiz();
   const sy = genel && +genel.sayi; if(son && sy >= 10){ $('tnSay').innerHTML = 'Şimdiye kadar <b>' + sy + ' kişi</b> yılını kapsüle bıraktı.'; $('tnSay').hidden = false }
 }
 function tnGit(n){ tnS.scrollTo({ left: n * tnS.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
 function tanitimAc(neden){
-  if(tnAcik) return; tnAcik = true; tnT.hidden = false; tnS.scrollLeft = 0; tnGuncelle();
+  if(tnAcik) return; tnAcik = true; tnTekrar = neden === 'tekrar'; tnT.hidden = false; tnS.scrollLeft = 0; tnGuncelle();
   requestAnimationFrame(() => requestAnimationFrame(() => tnT.classList.add('on')));
   setTimeout(() => { try{ $('tnIleri').focus({ preventScroll: true }) }catch(e){} }, 60);
   if(neden === 'tekrar' && OLC) OLC.ekle('tanitim', '', 'tekrar');
